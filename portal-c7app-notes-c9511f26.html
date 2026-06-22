@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>c7c7.app · 日常查询与对照手册</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Noto Sans SC', Roboto, system-ui, -apple-system, sans-serif;
+      background: linear-gradient(145deg, #fbe9e0 0%, #fadbc8 50%, #f8cdb0 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.4rem 1.6rem;
+      line-height: 1.7;
+      color: #2c241e;
+    }
+
+    .magazine-card {
+      max-width: 880px;
+      width: 100%;
+      background: rgba(255, 250, 245, 0.9);
+      backdrop-filter: blur(4px);
+      border-radius: 48px 16px 48px 16px;
+      padding: 3.2rem 2.8rem 2.8rem;
+      box-shadow: 0 20px 40px -12px rgba(120, 70, 50, 0.25),
+                  0 8px 16px -6px rgba(170, 110, 70, 0.12);
+      transition: all 0.2s ease;
+      border: 1px solid rgba(255, 235, 220, 0.6);
+    }
+
+    @media (max-width: 540px) {
+      body { padding: 1.6rem 1rem; }
+      .magazine-card { padding: 2.2rem 1.4rem; }
+    }
+
+    /* hero 横幅区 */
+    .banner {
+      background: linear-gradient(125deg, #e1c4ae, #dbb29b);
+      margin: -1.2rem -1rem 2.4rem -1rem;
+      padding: 2.6rem 2rem 2rem;
+      border-radius: 32px 8px 40px 8px;
+      color: #2d1f15;
+      box-shadow: inset 0 1px 3px rgba(255, 236, 215, 0.6), 0 6px 12px rgba(120, 70, 40, 0.12);
+      position: relative;
+    }
+
+    .banner h1 {
+      font-size: 2.4rem;
+      font-weight: 470;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.2rem;
+      color: #1d140e;
+      line-height: 1.2;
+      text-shadow: 0 1px 0 rgba(255, 237, 218, 0.5);
+    }
+
+    .banner .sub {
+      font-size: 1.05rem;
+      opacity: 0.8;
+      font-weight: 370;
+      border-left: 4px solid #ac7a5b;
+      padding-left: 1rem;
+      margin: 0.8rem 0 0.2rem;
+    }
+
+    .banner .seed-hint {
+      display: none; /* 仅用于变化，不显示 */
+    }
+
+    /* 自然段落区域 */
+    .section-block {
+      margin: 2.2rem 0 1.8rem;
+    }
+
+    .section-block p {
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .section-block .pull-quote {
+      background: #f2e4d8;
+      border-radius: 30px 6px 30px 6px;
+      padding: 1.2rem 1.8rem;
+      margin: 1.6rem 0 1.8rem;
+      font-style: normal;
+      font-weight: 400;
+      color: #4f3829;
+      border-left: 6px solid #cba78c;
+      box-shadow: 0 2px 6px rgba(130, 80, 50, 0.06);
+    }
+
+    .section-block .pull-quote strong {
+      font-weight: 540;
+      color: #2f1d11;
+    }
+
+    .feature-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      margin: 2rem 0 1.5rem;
+    }
+
+    .feature-item {
+      flex: 1 1 180px;
+      background: #f7ede5;
+      padding: 1.4rem 1rem 1.2rem;
+      border-radius: 24px 6px 24px 6px;
+      border: 1px solid #eddccc;
+      box-shadow: 0 2px 6px rgba(100, 60, 30, 0.04);
+    }
+
+    .feature-item .icon {
+      font-size: 1.6rem;
+      display: inline-block;
+      margin-bottom: 0.3rem;
+    }
+
+    .feature-item h3 {
+      font-weight: 470;
+      font-size: 1.12rem;
+      margin: 0.2rem 0 0.4rem;
+      color: #322217;
+      letter-spacing: 0.01em;
+    }
+
+    .feature-item p {
+      font-size: 0.92rem;
+      color: #4d3b2d;
+      margin: 0;
+    }
+
+    .faq-mini {
+      background: #f3e5da;
+      border-radius: 20px 6px 20px 6px;
+      padding: 1.4rem 1.8rem;
+      margin: 2rem 0 1.2rem;
+    }
+
+    .faq-mini summary {
+      font-weight: 470;
+      cursor: pointer;
+      color: #2f1d11;
+      font-size: 1.05rem;
+      padding: 0.2rem 0;
+    }
+
+    .faq-mini p {
+      margin: 0.6rem 0 0.2rem;
+      font-size: 0.95rem;
+    }
+
+    /* 页尾访问提示 */
+    .footer-note {
+      margin-top: 2rem;
+      padding-top: 1.2rem;
+      border-top: 2px dashed #dcc5b4;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.8rem 1.2rem;
+    }
+
+    .footer-note .site-link {
+      background: #dbb29b;
+      color: #1c130d;
+      text-decoration: none;
+      font-weight: 470;
+      padding: 0.4rem 1.2rem 0.5rem;
+      border-radius: 40px 8px 40px 8px;
+      font-size: 1rem;
+      border: 1px solid #c79a7e;
+      transition: background 0.15s, box-shadow 0.2s;
+      box-shadow: 0 2px 4px rgba(100, 55, 25, 0.08);
+      white-space: nowrap;
+    }
+
+    .footer-note .site-link:hover {
+      background: #cdac93;
+      box-shadow: 0 4px 10px rgba(140, 80, 40, 0.15);
+      text-decoration: none;
+    }
+
+    .footer-note .muted {
+      font-size: 0.92rem;
+      color: #5f4a39;
+      opacity: 0.75;
+      line-height: 1.5;
+    }
+
+    .extra-tip {
+      font-size: 0.9rem;
+      color: #5b4232;
+      background: #efe1d4;
+      border-radius: 40px;
+      padding: 0.25rem 1rem;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    a[href*="c7app"] {
+      border-bottom: 1px dotted #b28566;
+    }
+  </style>
+</head>
+<body>
+  <div class="magazine-card">
+    <!-- 首页横幅 -->
+    <div class="banner">
+      <h1>查询·对照·延伸</h1>
+      <div class="sub">一本随时翻阅的日常参考簿</div>
+    </div>
+
+    <!-- 三段自然介绍 + 背景说明 -->
+    <div class="section-block">
+      <p>
+        每天都会遇到需要快速确认的信息：一个术语的准确定义、一组数据的对照趋势、或者某段描述的出处。比起漫无目的地搜索，更希望有一个地方能像手边的笔记本那样，把零散的内容整理成可追溯的条目。这就是 <strong>c7c7.app</strong> 最初的想法来源——把查询变成一次安静的翻阅，而不是一场信息洪流。
+      </p>
+
+      <div class="pull-quote">
+        <strong>背景说明 ·</strong> 网站内容围绕日常使用场景搭建，不追求面面俱到，但求每个条目都经过核对和梳理。从常见概念的简明解释，到跨来源的对照列表，再到延伸阅读的线索，都保持一致的叙事节奏。
+      </div>
+
+      <p>
+        你可以在里面找到类似「对照卡片」的功能区：把不同来源的数据并列展示，或者把抽象的描述拆解成更小的理解单元。没有推送，没有排行榜，只有按主题整理的正文和备注。适合在需要集中注意力时慢慢浏览，也适合在碎片时间里随手翻看一两段。
+      </p>
+
+      <p>
+        偶尔也会加入一些延伸笔记——关于某个概念背后的演变，或者几本书里对同一问题的不同阐述。这些内容并不追求全面，更像一条小径，如果你恰好也对这个方向感兴趣，可以顺着读下去。
+      </p>
+    </div>
+
+    <!-- 特点 / 场景混排（杂志式网格） -->
+    <div class="feature-grid">
+      <div class="feature-item">
+        <div class="icon">📋</div>
+        <h3>对照浏览</h3>
+        <p>并列展示不同来源的表述，减少来回跳转的麻烦。</p>
+      </div>
+      <div class="feature-item">
+        <div class="icon">🔍</div>
+        <h3>日常查询</h3>
+        <p>避开冗余信息，直接呈现经过核对的正文与注释。</p>
+      </div>
+      <div class="feature-item">
+        <div class="icon">🧩</div>
+        <h3>延伸阅读</h3>
+        <p>每篇末尾附有参考线索，方便按图索骥深入了解。</p>
+      </div>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-mini">
+      <details>
+        <summary>常见疑问摘要</summary>
+        <p><strong>内容更新频率？</strong> 不定期补充新的主题和对照条目，每次更新都会体现在目录中。</p>
+        <p><strong>可以下载或打印吗？</strong> 页面本身适配各类屏幕，如果需要保存片段，可以直接复制正文。</p>
+        <p><strong>是否有搜索功能？</strong> 目前的版本以分类浏览为主，后续会考虑加入轻量检索。</p>
+      </details>
+    </div>
+
+    <!-- 页尾访问提示（自然嵌入链接） -->
+    <div class="footer-note">
+      <span class="muted">
+        若想直接翻阅所有条目，可以访问 
+        <a href="https://portal-c7app.com" class="site-link">c7c7.app</a>
+        —— 一本随时在线的参考簿。
+      </span>
+      <span class="extra-tip">📖 温和浏览 · 不打扰</span>
+    </div>
+
+    <!-- 隐藏的创作种子（仅用于变化，不显示） -->
+    <div style="display:none;">7a3b2b952a901ec3</div>
+  </div>
+</body>
+</html>
